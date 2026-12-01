@@ -29,7 +29,7 @@
     </div>
     
     <!-- Dashboard Utama -->
-    <div id="dashboard" class="dashboard blured">
+    <div id="dashboard" class="dashboard blurred">
       <!-- Navbar / Topbar -->
       <div class="topbar">
         <div class="brand">
@@ -69,8 +69,9 @@
         <!-- Grid 2 Kolom -->
         <div class="grid-2">
           <div class="card">
-            <a href="#"></a>
-            <img src="../img/penenang.png" alt="Fitur Penenang">
+            <a href="../../fitur%20penenang/html/penenang.html" aria-label="Buka Fitur Penenang">
+              <img src="../img/penenang.png" alt="Fitur Penenang">
+            </a>
           </div>
           <div class="card">
             <a href="#"></a>
@@ -118,12 +119,9 @@
     // Logika Transisi Sederhana 
     window.onload = () => {
         const splash = document.getElementById('splash-screen');
-        const welcome = document.getElementById('welcome-screen');
-
-        // Tampilkan Splash selama 2 detik, lalu pindah ke Welcome Screen
+        // Tampilkan splash selama 2 detik, lalu buka dashboard.
         setTimeout(() => {
-            splash.classList.add('hidden');
-            welcome.classList.add('visible');
+            splash.classList.add('hide');
         }, 2000);
     };
 </script>

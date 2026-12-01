@@ -79,7 +79,7 @@ body {
 }
 
 .logo-text-splash { /*ini css logo splash screen*/
-    font-family: "Lexend" sans-serif;
+    font-family: "Lexend", sans-serif;
     font-weight: 800;
     font-size: 2.5rem;
     letter-spacing: 2px;
@@ -371,5 +371,20 @@ body {
 /*animasi*/
 .card:hover, .card-large:hover {
   transform: translateY(-4px) scale(1.02); /* MEMBESAR & NAIK */
+}
+
+@media (max-width: 500px) {
+  body {
+    align-items: flex-start;
+  }
+
+  .mobile-container {
+    width: 100%;
+    min-height: 100vh;
+    height: 100vh;
+    margin: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
 }
 
