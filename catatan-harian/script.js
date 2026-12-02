@@ -154,6 +154,12 @@
       ? getNotes().find((note) => note.id === noteId)
       : null;
 
+    // Membesarkan tinggi textarea otomatis mengikuti isi teks
+    const autoGrow = () => {
+      contentInput.style.height = 'auto';
+      contentInput.style.height = `${contentInput.scrollHeight}px`;
+    };
+
     if (currentNote) {
       titleInput.value = currentNote.title;
       contentInput.value = currentNote.content;
@@ -164,8 +170,12 @@
     };
 
     titleInput.addEventListener('input', toggleSaveButton);
-    contentInput.addEventListener('input', toggleSaveButton);
+    contentInput.addEventListener('input', () => {
+      toggleSaveButton();
+      autoGrow();
+    });
     toggleSaveButton();
+    autoGrow();
 
     saveButton.addEventListener('click', () => {
       if (saveButton.disabled) return;

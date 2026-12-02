@@ -195,10 +195,12 @@ a.daily-brand span,
     font-weight:600;
     line-height:1.48;
     overflow:hidden;
-    display:-webkit-box;
-    -webkit-line-clamp:6;
-    -webkit-box-orient:vertical;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 6;
+    -webkit-box-orient: vertical;
 }
+
 .card-footer{
     display:flex;
     align-items:center;
@@ -227,6 +229,7 @@ a.daily-brand span,
 }
 .note-form-area{
     padding-top:19px;
+    padding-bottom: 60px;
 }
 .save-button{
     min-width:79px;
@@ -270,6 +273,10 @@ a.daily-brand span,
     min-height:238px;
     padding:0;
     resize:none;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    field-sizing: content;
 }
 #note-form input::placeholder,#note-form textarea::placeholder{
     color:rgba(0,0,0,.5);
