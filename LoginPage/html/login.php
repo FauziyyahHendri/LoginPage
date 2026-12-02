@@ -20,7 +20,7 @@ if (isset($_POST['login'])) {
     $role = $_POST['role'];
 
     // Cari user berdasarkan email DAN role
-    $query = "SELECT * FROM users WHERE email = ? AND role = ?";
+    $query = "SELECT * FROM login WHERE email = ? AND role = ?";
 
     $stmt = mysqli_prepare($koneksi, $query);
 
@@ -43,7 +43,7 @@ if (isset($_POST['login'])) {
             $_SESSION['email'] = $user['email'];
             $_SESSION['role'] = $user['role'];
 
-            header("Location: anggota.php");
+            header("Location: ../../motivation page/html/dashboard.html");
             exit();
 
         } else {
@@ -93,7 +93,7 @@ if (isset($_POST['login'])) {
 
     <span class="form-label-custom">Masuk Ke Akun Anda</span>
 
-    <form action="../../motivation page/html/popup.html" method="$_POST">
+    <form action="../../motivation page/html/dashboard.html" method="$_POST">
 
         <input type="hidden" name="role" id="role">
 
@@ -112,7 +112,7 @@ if (isset($_POST['login'])) {
         </button>
 
         <div class="footer-link">
-        Tidak memiliki akun? <a href="signup.html">Buat Akun</a>
+        Tidak memiliki akun? <a href="signup.php">Buat Akun</a>
         </div>
     </div>
     </form>
