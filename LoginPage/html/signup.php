@@ -56,7 +56,7 @@ if (isset($_POST['daftar'])) {
         $password_hash
     );
 
-    header("Location:../../motivation page/html/popup.html");
+    header("Location:../../motivation page/html/dashboard.html");
 
 }
 

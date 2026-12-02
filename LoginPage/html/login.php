@@ -112,7 +112,7 @@ if (isset($_POST['login'])) {
         </button>
 
         <div class="footer-link">
-        Tidak memiliki akun? <a href="signup.html">Buat Akun</a>
+        Tidak memiliki akun? <a href="signup.php">Buat Akun</a>
         </div>
     </div>
     </form>
