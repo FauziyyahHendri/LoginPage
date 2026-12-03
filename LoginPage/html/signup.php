@@ -1,5 +1,8 @@
 <?php
 
+session_start();
+
+// KONEKSI DATABASE
 $host = "localhost";
 $user = "root";
 $pass = "";
@@ -11,18 +14,92 @@ if (!$koneksi) {
     die("Koneksi database gagal: " . mysqli_connect_error());
 }
 
+$pesan = "";
+
+// PROSES SIGNUP
 if (isset($_POST['daftar'])) {
 
-    $email = $_POST['email'];
+    $email = trim($_POST['email']);
     $password = $_POST['password'];
     $confirm_password = $_POST['confirm_pass'];
 
+    // 1. Cek password
+    if ($password !== $confirm_password) {
 
-    // Cek password dan konfirmasi password
-    if ($password != $confirm_password) {
+        $pesan = "Konfirmasi password tidak sesuai.";
 
-        die("Konfirmasi password tidak sesuai.");
+    } else {
 
+        // 2. Cek email apakah sudah terdaftar
+        $query = "SELECT id FROM login WHERE email = ?";
+
+        $stmt = mysqli_prepare($koneksi, $query);
+
+        if (!$stmt) {
+            die("Query gagal: " . mysqli_error($koneksi));
+        }
+
+        mysqli_stmt_bind_param($stmt, "s", $email);
+        mysqli_stmt_execute($stmt);
+        mysqli_stmt_store_result($stmt);
+
+        if (mysqli_stmt_num_rows($stmt) > 0) {
+
+            $pesan = "Email sudah terdaftar.";
+
+        } else {
+
+            mysqli_stmt_close($stmt);
+
+            // 3. Hash password
+            $password_hash = password_hash(
+                $password,
+                PASSWORD_DEFAULT
+            );
+
+            // 4. Simpan ke tabel login
+            $query = "INSERT INTO login (email, password, role)
+                      VALUES (?, ?, 'Pengguna')";
+
+            $stmt = mysqli_prepare($koneksi, $query);
+
+            if (!$stmt) {
+                die("Query gagal: " . mysqli_error($koneksi));
+            }
+
+            mysqli_stmt_bind_param(
+                $stmt,
+                "ss",
+                $email,
+                $password_hash
+            );
+
+            // 5. Jalankan INSERT
+            if (mysqli_stmt_execute($stmt)) {
+
+                // 6. Buat session pengguna
+                $_SESSION['user_id'] = mysqli_insert_id($koneksi);
+                $_SESSION['email'] = $email;
+                $_SESSION['role'] = 'Pengguna';
+
+                mysqli_stmt_close($stmt);
+
+                // 7. Langsung ke dashboard
+                header("Location: ../../motivation page/html/dashboard.html");
+                exit();
+
+            } else {
+
+                $pesan = "Pendaftaran gagal: " .
+                         mysqli_stmt_error($stmt);
+
+            }
+
+        }
+
+        if ($stmt) {
+            mysqli_stmt_close($stmt);
+        }
     }
 
 
@@ -61,6 +138,7 @@ if (isset($_POST['daftar'])) {
 }
 
 ?>
+
 
 <!DOCTYPE html>
 <html lang="id">
