@@ -57,7 +57,7 @@
         bio: bioInput.value
       });
 
-      window.location.href = 'profile.html';
+      window.location.href = 'profile.php';
     });
   }
 
