@@ -1,17 +1,7 @@
 <?php
 
 session_start();
-
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db = "moorasa_db";
-
-$koneksi = mysqli_connect($host, $user, $pass, $db);
-
-if (!$koneksi) {
-    die("Koneksi database gagal: " . mysqli_connect_error());
-}
+include '../../database/connect.php';
 
 if (isset($_POST['login'])) {
 

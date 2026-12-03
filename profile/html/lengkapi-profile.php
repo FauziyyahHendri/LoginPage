@@ -1,3 +1,8 @@
+
+
+
+
+
 <!doctype html>
 <html lang="id">
 <head>
@@ -28,7 +33,7 @@
       <h2>Lengkapi Profil Anda</h2>
       <p class="profile-intro">Lengkapi data diri agar pengalaman MooRasa lebih personal.</p>
 
-      <form id="profile-form">
+      <form method="$_POST" id="profile-form">
         <div class="profile-photo">
           <img src="../../design-assets/profil.jpg" alt="Foto profil">
         </div>

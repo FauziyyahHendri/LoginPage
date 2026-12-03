@@ -1,17 +1,22 @@
 document.addEventListener('DOMContentLoaded', () => {
   const profileLink = document.querySelector('[data-profile-link]');
 
-  if (profileLink) {
-    try {
-      const profile = JSON.parse(localStorage.getItem('moorasa-user-profile')) || {};
+if (profileLink) {
+        try {
+            const profile = JSON.parse(localStorage.getItem('moorasa-user-profile')) || {};
 
-      if (profile.complete) {
-        profileLink.href = '../../profile/html/profile.html';
-      }
-    } catch {
-      // Tetap arahkan pengguna baru ke halaman lengkapi profil.
+            // Cek apakah profil benar-benar lengkap (true)
+            if (profile.complete === true) {
+                profileLink.href = '../profile/html/profile.php';
+            } else {
+                // Jika belum lengkap, arahkan ke halaman lengkapi profil
+                profileLink.href = '../profile/html/lengkapi-profil.php'; // Sesuaikan dengan file HTML/PHP lengkapi profil Anda
+            }
+        } catch {
+            // Jika terjadi error / data kosong, arahkan ke lengkapi profil
+            profileLink.href = '../profile/html/lengkapi-profile';
+        }
     }
-  }
 
   const dashboard = document.getElementById('dashboard');
   const touchOverlay = document.getElementById('touch-overlay');
