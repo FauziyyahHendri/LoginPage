@@ -101,6 +101,40 @@ if (isset($_POST['daftar'])) {
             mysqli_stmt_close($stmt);
         }
     }
+
+
+    // Cek apakah email sudah terdaftar
+    $query = "SELECT * FROM login WHERE email = ?";
+
+    $stmt = mysqli_prepare($koneksi, $query);
+
+    mysqli_stmt_bind_param($stmt, "s", $email);
+
+    mysqli_stmt_execute($stmt);
+
+    $hasil = mysqli_stmt_get_result($stmt);
+
+
+
+    // Hash password
+    $password_hash = password_hash($password, PASSWORD_DEFAULT);
+
+
+    // Masukkan data ke database
+    $query = "INSERT INTO login (email, password, role)
+              VALUES (?, ?, 'Pengguna')";
+
+    $stmt = mysqli_prepare($koneksi, $query);
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "ss",
+        $email,
+        $password_hash
+    );
+
+    header("Location:../../motivation page/html/dashboard.html");
+
 }
 
 ?>
