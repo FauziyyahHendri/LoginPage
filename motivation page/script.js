@@ -7,10 +7,10 @@ if (profileLink) {
 
             // Cek apakah profil benar-benar lengkap (true)
             if (profile.complete === true) {
-                profileLink.href = '../../profile/html/profile.php';
+                profileLink.href = '../profile/html/profile.php';
             } else {
                 // Jika belum lengkap, arahkan ke halaman lengkapi profil
-                profileLink.href = '../../profile/html/lengkapi-profile.php';
+                profileLink.href = '../profile/html/lengkapi-profile.php';
             }
         } catch {
             // Jika terjadi error / data kosong, arahkan ke lengkapi profil
