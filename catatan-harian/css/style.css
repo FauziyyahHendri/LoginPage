@@ -9,11 +9,17 @@
     --logo-grad-3: #FEDA49;
     --logo-grad-4:#69AFEA;
 }
+
+/* Class Body */
 .daily-app{
     padding:0!important;
     font-family:"Plus Jakarta Sans",sans-serif;
     text-align:left
 }
+
+/* Class Kelas Body */
+
+/* Class Main Header */
 .daily-header{
     height:90px;
     display:grid;
@@ -23,8 +29,8 @@
     position:relative;
     z-index:1;
     box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
-
 }
+
 .daily-header h1{
     left: 50%;
     margin:0;
@@ -113,8 +119,10 @@ a.daily-brand span,
     align-items:center;
     justify-content:space-between;
 }
- 
 
+/* Akhir Class Main Header */
+ 
+/* Class Area Catatan */
 .back-button img {
   width: 24px;
   height: 24px;
@@ -375,3 +383,5 @@ a.daily-brand span,
     background: transparent;
     }
 }
+
+/* Akhir Class Area Catatan */
