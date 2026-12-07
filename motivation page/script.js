@@ -14,7 +14,7 @@ if (profileLink) {
             }
         } catch {
             // Jika terjadi error / data kosong, arahkan ke lengkapi profil
-            profileLink.href = '../../profile/html/lengkapi-profile.php';
+            profileLink.href = '/MooRasa/profile/html/lengkapi-profile.php';
         }
     }
 
