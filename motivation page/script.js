@@ -7,14 +7,14 @@ if (profileLink) {
 
             // Cek apakah profil benar-benar lengkap (true)
             if (profile.complete === true) {
-                profileLink.href = '../profile/html/profile.html';
+                profileLink.href = '../../profile/html/profile.html';
             } else {
                 // Jika belum lengkap, arahkan ke halaman lengkapi profil
-                profileLink.href = '../profile/html/lengkapi-profile.html';
+                profileLink.href = '../../profile/html/lengkapi-profile.html';
             }
         } catch {
             // Jika terjadi error / data kosong, arahkan ke lengkapi profil
-            profileLink.href = '../profile/html/lengkapi-profile.html';
+            profileLink.href = '../../profile/html/lengkapi-profile.html';
         }
     }
 
