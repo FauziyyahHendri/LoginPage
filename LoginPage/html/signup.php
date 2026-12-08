@@ -146,31 +146,45 @@ if (isset($_POST['daftar'])) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moorasa - Sign Up</title>
+
+    <!-- Link CSS -->
     <link rel="stylesheet" href="../css/signup.css">
+    <!-- Akhir link css -->
+
+    <!-- Link Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <!-- Akhir Link Bootstrap -->
+
     <!--link font judul-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    <!-- AKhir Link Fint Judul -->
+
     <!--link font body-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    <!-- Akhir Link Font Body -->
 
 </head>
 <body>
 
+    <!-- Main Header -->
     <div class="phone-canvas">
+
+        <!-- Sub Header -->
         <span class="logo-text">MooRasa</span>
 
-        <div class="">
-            <img src="../img/logo.png" class="logo" alt="Moorasa Icon">
-        </div>
+            <div class="">
+                <img src="../img/logo.png" class="logo" alt="Moorasa Icon">
+            </div>
 
         <span class="form-label-custom">Buat Akun Anda</span>
 
         <form action="signup.php" method="POST">
+
             <div class="input-wrapper">
                 <label for="email">Masukkan Email Anda</label>
                 <input type="email" name="email" class="form-control" placeholder="Email" >
@@ -190,11 +204,14 @@ if (isset($_POST['daftar'])) {
 
         </form>
 
-
         <p class="footer-link">
             Sudah memiliki Akun? <a href="login.html">Masuk</a>
         </p>
+        <!-- Akhir Sub Header -->
+
+
     </div>
+    <!-- Main Header -->
 
 </body>
 </html>
