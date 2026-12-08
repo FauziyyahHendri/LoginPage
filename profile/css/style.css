@@ -139,7 +139,6 @@ textarea {
   min-height: 80px;
   resize: vertical; /* Pengguna hanya bisa menarik tinggi kotaknya ke bawah */
 }
-
 .profile-save, .profile-edit { 
   display: block; 
   width: 100%; 
