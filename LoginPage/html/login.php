@@ -84,8 +84,10 @@ if (isset($_POST['login'])) {
 </head>
 <body>
 
+    <!-- Body Fotur Login -->
     <div class="phone-canvas">
 
+        <!-- Main Header -->
         <span class="logo-text">MooRasa</span>
 
             <div class="">
@@ -93,7 +95,9 @@ if (isset($_POST['login'])) {
             </div>
 
         <span class="form-label-custom">Masuk Ke Akun Anda</span>
+        <!-- Akhir Main Header -->
 
+        <!-- Sub Header -->
         <form action="../../motivation page/html/dashboard.html" method="$_POST">
 
             <input type="hidden" name="role" id="role">
@@ -114,19 +118,27 @@ if (isset($_POST['login'])) {
 
             <div class="footer-link">
             Tidak memiliki akun? <a href="signup.php">Buat Akun</a>
+
             </div>
-        </div>
+
         </form>
+        <!-- Akhir Sub Header -->
+    
+    </div>
+    <!-- Akhir Main Header -->
 
- 
+    <!-- Script JS -->
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const role = params.get('role');
 
-<script>
-    const params = new URLSearchParams(window.location.search);
-    const role = params.get('role');
+        document.getElementById('role').value = role;
+    </script>
+    <!-- Akhir Script JS -->
 
-    document.getElementById('role').value = role;
-</script>
+    <!-- Link JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Akhir Link JS -->
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
