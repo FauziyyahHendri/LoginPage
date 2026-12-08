@@ -4,20 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MooRasa - Pengambilan Hadiah</title>
+
+  <!-- Link Bootstrap -->
   <link rel="stylesheet" href="../../bootstrap-5.3.8-dist/css/bootstrap.min.css">
+  <!-- Akhir Link Bootstrap -->
+
+  <!-- Link CSS -->
   <link rel="stylesheet" href="../../motivation%20page/css/style.css">
+  <link rel="stylesheet" href="../css/style.css">
+  <!-- Akhir Link CSS -->
+
+  <!-- Link Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <!-- Akhir Link Google -->
+
 </head>
 <body>
+
+  <!-- Body Fitur Hadiah -->
   <main class="mobile-container reward-app" aria-label="Pengambilan hadiah MooRasa">
+
+    <!-- Main header -->
     <header class="reward-header">
+      
       <a class="reward-brand" href="../../motivation%20page/html/dashboard.html" aria-label="Kembali ke Beranda">
         <img src="../../design-assets/logo_besar.png" alt="">
         <span>MooRasa</span>
       </a>
+
       <h1>Hadiah</h1>
       <div class="reward-header-actions">
         <img class="reward-crown" src="../../design-assets/crown.png" alt="Premium">
@@ -25,47 +41,73 @@
           <img src="../../design-assets/profil.jpg" alt="Profil pengguna">
         </a>
       </div>
-    </header>
 
+    </header>
+    <!-- Akhir Main Header -->
+
+    <!-- Sub Header -->
     <section class="reward-content">
+
       <div class="reward-top-actions">
         <a class="reward-back" href="../../motivation%20page/html/dashboard.html" aria-label="Kembali ke Beranda">
           <img src="../../design-assets/arrow.png" alt="">
         </a>
+
         <div class="star-balance" aria-label="Jumlah bintang">
           <img src="../../design-assets/star.png" alt="">
           <span id="star-total">30</span>
         </div>
+
       </div>
 
       <h2>Daftar Misi harian</h2>
       <ol class="mission-list" id="mission-list" aria-live="polite"></ol>
-    </section>
 
+    </section>
+    <!-- Akhir Sub Header -->
+
+    <!-- Footer -->
     <footer class="reward-footer">
+
       <p>Atau tambah bintang dengan menonton iklan</p>
       <button class="watch-ad" id="watch-ad" type="button">
         Nonton Iklan (Dapatkan
         <img src="../../design-assets/star.png" alt="">
         +1)
       </button>
-    </footer>
 
+    </footer>
+    <!-- Akhir Footer -->
+
+    <!-- Popup Hadiah -->
     <div class="reward-modal hidden" id="reward-modal" role="dialog" aria-modal="true" aria-labelledby="reward-modal-title">
+
       <div class="reward-dialog">
+
         <h2 id="reward-modal-title">
           <img src="../../design-assets/thropy.png" alt="">
           Hadiah di ambil!
         </h2>
+
         <p>Selesai mengerjakan misi</p>
         <div class="claimed-points">
           <img src="../../design-assets/star.png" alt="">
           <span id="claimed-points">+1</span>
         </div>
+
         <button class="reward-continue" id="reward-continue" type="button">Lanjut</button>
+
       </div>
+
     </div>
+    <!-- Akhir Popup Hadiah -->
+
   </main>
+  <!-- Alhir Body Fitur Hadiah -->
+
+  <!-- Link JS -->
   <script src="../script.js"></script>
+  <!-- Link JS -->
+  
 </body>
 </html>
