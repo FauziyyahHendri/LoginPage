@@ -27,10 +27,16 @@
 
     nameInput.value = savedProfile.name || '';
     emailInput.value = savedProfile.email || '';
-    phoneInput.value = savedProfile.tel || '';
+    phoneInput.value = savedProfile.phone || '';
     birthdateInput.value = savedProfile.birthdate || '';
     genderInput.value = savedProfile.gender || '';
     bioInput.value = savedProfile.bio || '';
+
+    if (savedProfile.complete === true) {
+    // Perintah mengunci ditaruh di sini
+    [nameInput, emailInput, phoneInput, birthdateInput].forEach((input) => 
+    {input.readOnly = true;});
+    }
 
 
 
@@ -57,7 +63,7 @@
         bio: bioInput.value
       });
 
-      window.location.href = 'profile.php';
+      window.location.href = 'profile.html';
     });
   }
 
