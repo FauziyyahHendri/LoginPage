@@ -36,15 +36,20 @@
     // Perintah mengunci ditaruh di sini
     [nameInput, emailInput, phoneInput, birthdateInput].forEach((input) => 
     {input.readOnly = true;});
+    genderInput.disabled = true;
     }
 
 
 
+
+
     const updateSaveState = () => {
-      saveButton.disabled = !(nameInput.value.trim() && emailInput.value.trim() && phoneInput.value.trim() && birthdateInput.value.trim() && genderInput.value.trim() && bioInput.value);
+      saveButton.disabled = !(nameInput.value.trim() && emailInput.value.trim() && phoneInput.value.trim() && birthdateInput.value.trim() && genderInput.value.trim());
     };
 
-    [nameInput, emailInput, phoneInput, birthdateInput, genderInput, bioInput].forEach((input) => {
+    [nameInput, emailInput, phoneInput, birthdateInput, genderInput, bioInput]
+    .forEach((input) => {
+      input.addEventListener('change', updateSaveState);
       input.addEventListener('input', updateSaveState);
     });
 
@@ -55,11 +60,11 @@
 
       writeProfile({
         complete: true,
-        name: nameInput.value.trim(),
-        email: emailInput.value.trim(),
-        phone: phoneInput.value.trim(),
-        birthdate: birthdateInput.value.trim(),
-        gender: genderInput.value.trim(),
+        name: savedProfile.complete ? savedProfile.name : nameInput.value.trim(),
+        email: savedProfile.complete ? savedProfile.email : emailInput.value.trim(),
+        phone: savedProfile.complete ? savedProfile.phone : phoneInput.value.trim(),
+        birthdate: savedProfile.complete ? savedProfile.birthdate : birthdateInput.value.trim(),
+        gender: savedProfile.complete ? savedProfile.gender : genderInput.value.trim(),
         bio: bioInput.value
       });
 
