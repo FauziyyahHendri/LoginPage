@@ -30,18 +30,18 @@ if (isset($_POST['daftar'])) {
 
     } else {
 
-        // 2. Cek email apakah sudah terdaftar
-        $query = "SELECT id FROM login WHERE email = ?";
+// 2. Cek email apakah sudah terdaftar
+$query = "SELECT id FROM login WHERE email = ?";
 
-        $stmt = mysqli_prepare($koneksi, $query);
+$stmt = mysqli_prepare($koneksi, $query);
 
-        if (!$stmt) {
-            die("Query gagal: " . mysqli_error($koneksi));
+if (!$stmt) {
+        die("Query gagal: " . mysqli_error($koneksi));
         }
 
-        mysqli_stmt_bind_param($stmt, "s", $email);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_store_result($stmt);
+mysqli_stmt_bind_param($stmt, "s", $email);
+mysqli_stmt_execute($stmt);
+mysqli_stmt_store_result($stmt);
 
         if (mysqli_stmt_num_rows($stmt) > 0) {
 
@@ -209,9 +209,8 @@ if (isset($_POST['daftar'])) {
         </p>
         <!-- Akhir Sub Header -->
 
-
     </div>
-    <!-- Main Header -->
+    <!-- Akhir Main Header -->
 
 </body>
 </html>

@@ -4,10 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MooRasa - Menu Profil</title>
+
+  <!-- Link CSS -->
   <link rel="stylesheet" href="../../motivation%20page/css/style.css">
+  <!-- Akhir Link CSS -->
+
+  <!-- Link Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Akhir Lnk Google -->
+
   <style>
     body { background: #fff7f7 !important; }
 
@@ -151,34 +158,48 @@
       .menu-panel { border-radius: 38px 0 0 38px; }
     }
   </style>
+
 </head>
 <body>
+
+  <!-- Body Fitur menu-profile -->
   <main class="profile-menu-screen">
+
+    <!-- Main Header -->
     <section class="blurred-profile" aria-hidden="true">
       <img src="../../design-assets/profil.jpg" alt="">
       <h1>Pengguna MooRasa</h1>
       <p>Profil Pengguna</p>
     </section>
+    <!-- Akhir Main Header -->
 
     <a class="menu-scrim" href="profile.html" aria-label="Tutup menu"></a>
 
+    <!-- Sub Header -->
     <aside class="menu-panel" aria-label="Menu profil">
+
       <div class="menu-user">
         <img src="../../design-assets/profil.jpg" alt="Foto profil">
         <h1 id="menu-name">Pengguna MooRasa</h1>
       </div>
 
       <nav class="menu-options" aria-label="Pilihan profil">
+
         <button class="menu-option" id="logout-button" type="button">
           <img src="../../design-assets/Group 196.png" alt="">Keluar
         </button>
         <a class="menu-option" href="#">
           <img src="../../design-assets/themes 1.png" alt="">Tema
         </a>
-      </nav>
-    </aside>
 
+      </nav>
+
+    </aside>
+    <!-- Akhir Sub Header -->
+
+    <!-- Popup -->
     <div class="logout-modal hidden" id="logout-modal" role="dialog" aria-modal="true" aria-labelledby="logout-title">
+
       <div class="logout-dialog">
         <img src="../../design-assets/delete.png" alt="">
         <p id="logout-title">Apakah Anda yakin ingin keluar dari akun?</p>
@@ -186,9 +207,16 @@
           <button id="cancel-logout" type="button">Batal</button>
           <button id="confirm-logout" type="button">Keluar</button>
         </div>
+
       </div>
+    <!-- Akhir Popup -->
+
     </div>
+
   </main>
+  <!-- Akhir Body Fitur menu-profile -->
+
   <script src="../script.js"></script>
+
 </body>
 </html>
