@@ -47,8 +47,13 @@
 
       <form method="$_POST" id="profile-form">
 
-        <div class="profile-photo">
-          <img src="../../design-assets/profil.jpg" alt="Foto profil">
+        <!-- BARU: kontrol ubah foto profil -->
+        <div class="profile-photo profile-photo-edit">
+          <img data-profile-avatar src="../../design-assets/profil.jpg" alt="Foto profil">
+          <button class="profile-photo-camera" type="button" aria-label="Ubah foto profil">
+            <img src="../../design-assets/camera.png" alt="">
+          </button>
+          <input class="profile-avatar-input" id="profile-avatar-input" type="file" accept="image/*">
         </div>
         
         <label for="profile-name">Nama Pengguna</label>

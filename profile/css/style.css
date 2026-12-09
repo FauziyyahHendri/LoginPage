@@ -119,13 +119,58 @@
   height: 100%; 
   object-fit: cover; 
 }
+
+/* BARU: penanda visual dan input untuk mengubah foto profil */
+.profile-photo-edit {
+  position: relative;
+  width: 125px;
+  height: 125px;
+  overflow: visible;
+  cursor: pointer;
+}
+
+.profile-photo-camera {
+  position: absolute;
+  right: -4px;
+  bottom: -4px;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--profile-blue);
+  cursor: pointer;
+}
+
+.profile-photo-camera img {
+  width: 21px;
+  height: 21px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.profile-photo-edit > [data-profile-avatar] {
+  border-radius: 50%;
+}
+
+.profile-avatar-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
 #profile-form label { 
   display: block; 
   margin: 17px 0 7px; 
   font-size: 14px; 
   font-weight: 700; 
+  text-align: left;
 }
-#profile-form input, select, textarea { 
+#profile-form textarea { 
   width: 100%; 
   height: 43px; 
   padding: 0 13px; 
@@ -133,6 +178,17 @@
   border-radius: 10px; 
   font: 500 14px "Plus Jakarta Sans", sans-serif; 
   outline-color: var(--profile-blue); 
+}
+
+#profile-form input,select { 
+  width: 100%; 
+  height: 43px; 
+  padding: 0 13px; 
+  border: 1px solid #d8d8d8; 
+  border-radius: 10px; 
+  font: 500 14px "Plus Jakarta Sans", sans-serif; 
+  cursor: disabled;
+  pointer-events: none; /* Menonaktifkan interaksi pengguna */
 }
 
 textarea {

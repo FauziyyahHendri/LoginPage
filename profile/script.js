@@ -13,6 +13,15 @@
     localStorage.setItem(profileKey, JSON.stringify(profile));
   };
 
+  // BARU: tampilkan foto profil yang tersimpan pada seluruh halaman Profile.
+  const applyProfileAvatar = (avatar) => {
+    if (!avatar) return;
+
+    document.querySelectorAll('[data-profile-avatar]').forEach((image) => {
+      image.src = avatar;
+    });
+  };
+
   const profileForm = document.getElementById('profile-form');
 
   if (profileForm) {
@@ -23,6 +32,10 @@
     const genderInput = document.getElementById('profile-gender');
     const bioInput = document.getElementById('profile-bio');
     const saveButton = document.getElementById('profile-save');
+    // BARU: input gambar tersembunyi untuk foto profil.
+    const avatarInput = document.getElementById('profile-avatar-input');
+    const avatarArea = document.querySelector('.profile-photo-edit');
+    const avatarCameraButton = document.querySelector('.profile-photo-camera');
     const savedProfile = readProfile();
 
     nameInput.value = savedProfile.name || '';
@@ -31,6 +44,51 @@
     birthdateInput.value = savedProfile.birthdate || '';
     genderInput.value = savedProfile.gender || '';
     bioInput.value = savedProfile.bio || '';
+    applyProfileAvatar(savedProfile.avatar);
+
+    // BARU: foto dan ikon kamera sama-sama membuka pemilih gambar.
+    avatarArea.addEventListener('click', (event) => {
+      if (event.target.closest('.profile-photo-camera')) return;
+
+      avatarInput.click();
+    });
+
+    avatarCameraButton.addEventListener('click', () => {
+      avatarInput.click();
+    });
+
+    // BARU: pratinjau dan simpan foto sebagai Base64 di localStorage.
+    avatarInput.addEventListener('change', () => {
+      const [selectedFile] = avatarInput.files;
+
+      if (!selectedFile) return;
+
+      if (!selectedFile.type.startsWith('image/')) {
+        alert('Pilih file gambar untuk foto profil.');
+        avatarInput.value = '';
+        return;
+      }
+
+      if (selectedFile.size > 2 * 1024 * 1024) {
+        alert('Ukuran foto maksimal 2 MB.');
+        avatarInput.value = '';
+        return;
+      }
+
+      const reader = new FileReader();
+
+      reader.addEventListener('load', () => {
+        const updatedProfile = {
+          ...readProfile(),
+          avatar: reader.result
+        };
+
+        writeProfile(updatedProfile);
+        applyProfileAvatar(reader.result);
+      });
+
+      reader.readAsDataURL(selectedFile);
+    });
 
     if (savedProfile.complete === true) {
     // Perintah mengunci ditaruh di sini
@@ -65,7 +123,9 @@
         phone: savedProfile.complete ? savedProfile.phone : phoneInput.value.trim(),
         birthdate: savedProfile.complete ? savedProfile.birthdate : birthdateInput.value.trim(),
         gender: savedProfile.complete ? savedProfile.gender : genderInput.value.trim(),
-        bio: bioInput.value
+        bio: bioInput.value,
+        // BARU: pertahankan foto profil yang telah dipilih.
+        avatar: readProfile().avatar || ''
       });
 
       window.location.href = 'profile.html';
@@ -73,6 +133,8 @@
   }
 
   const profile = readProfile();
+  // BARU: gunakan foto tersimpan di halaman detail dan menu profil.
+  applyProfileAvatar(profile.avatar);
 
   const fillText = (id, value) => {
     const element = document.getElementById(id);
