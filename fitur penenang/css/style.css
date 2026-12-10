@@ -15,22 +15,22 @@
 }
 
 .calm-header {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: end;
-  height: 90px;
-  padding: 15px 30px 20px;
-  position: relative;
-  z-index: 1;
-  background: #fff;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+    height:90px;
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:end;
+    padding: 15px 30px 20px;
+    position:relative;
+    z-index:1;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
 }
 
 .calm-header h1 {
-  margin: 0;
-  color: #000;
-  font-size: 16px;
-  font-weight: 700;
+    left: 50%;
+    margin:0;
+    color:#000;
+    font-size:16px;
+    font-weight:700;
 }
 
 .calm-brand {
@@ -48,22 +48,19 @@
 }
 
 .calm-brand span {
-  display: flex;
-  align-items: center;
-  font-family: "Lexend", sans-serif;
-  font-size: 1rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  background: linear-gradient(
-    to right,
-    var(--logo-grad-1),
-    var(--logo-grad-2),
-    var(--logo-grad-3),
-    var(--logo-grad-4)
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    font-family:"Lexend",sans-serif;
+    font-size:1rem;
+    font-weight:800;
+    letter-spacing: 1px;
+    text-decoration: none;
+    background: linear-gradient(to right, var(--logo-grad-1), var(--logo-grad-2), var(--logo-grad-3), var(--logo-grad-4)) !important;
+    -webkit-background-clip: text !important;
+    background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    color: transparent !important; /* Tambahkan ini sebagai cadangan */
 }
 
 .calm-profile {
