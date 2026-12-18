@@ -111,6 +111,7 @@ body {
   display: flex;
   align-items: center;
   gap: 3px;
+  min-height: 32px;
   cursor: pointer;
 }
 
@@ -119,9 +120,12 @@ body {
     font-size: 1rem;
     font-weight: 800;
     font-style: normal; 
+    line-height: 30px;
     letter-spacing: 1px;
     justify-content: center;
     display: flex;
+    align-items: center;
+    margin: 0 !important;
     background: linear-gradient(to right, var(--logo-grad-1), var(--logo-grad-2), var(--logo-grad-3), var(--logo-grad-4));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -129,6 +133,9 @@ body {
         
 .logo {
     width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    object-fit: contain;
     display: flex;
     margin: 0;  
 }

@@ -91,10 +91,12 @@
     });
 
     if (savedProfile.complete === true) {
-    // Perintah mengunci ditaruh di sini
-    [nameInput, emailInput, phoneInput, birthdateInput].forEach((input) => 
-    {input.readOnly = true;});
-    genderInput.disabled = true;
+      // Perintah mengunci ditaruh di sini.
+      [nameInput, emailInput, phoneInput, birthdateInput].forEach((input) => {
+        input.readOnly = true;
+      });
+      genderInput.disabled = true;
+      profileForm.classList.add('is-profile-locked');
     }
 
 

@@ -17,7 +17,7 @@
   <!-- Link Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <!-- Akhir Link Google   -->
   
 </head>
@@ -27,10 +27,21 @@
     <main class="mobile-container calm-app">
 
       <!-- Main Header -->
-      <header class="calm-header">
-        <a class="calm-brand" href="../../motivation%20page/html/dashboard.html"><img src="../../design-assets/logo_besar.png" alt=""><span>MooRasa</span></a>
-        <h1 id="sound-header">Suara Penenang</h1>
-        <img data-header-profile-avatar class="calm-profile" src="../../design-assets/profil.jpg" alt="Profil pengguna">
+      <header class="topbar calm-header">
+        <div class="brand">
+          <a href="../../motivation%20page/html/dashboard.html" aria-label="Kembali ke Beranda"></a>
+          <img src="../../design-assets/logo_besar.png" class="logo" alt="logo">
+          <h6 class="logo-text">MooRasa</h6>
+        </div>
+
+        <h2 class="page-title" id="sound-header">Suara Penenang</h2>
+
+        <div class="topbar-right">
+          <img src="../../design-assets/crown.png" alt="Premium" class="crown-icon">
+          <a class="profile-link" href="../../profile/html/profile.html" aria-label="Buka profil pengguna">
+            <img data-header-profile-avatar src="../../design-assets/profil.jpg" alt="Profil pengguna" class="profile-avatar">
+          </a>
+        </div>
       </header>
       <!-- Akhir Main Header -->
 

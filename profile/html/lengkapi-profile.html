@@ -27,12 +27,14 @@
   <main class="mobile-container profile-app">
 
     <!-- Main Header -->
-    <header class="profile-header">
-      <a class="profile-brand" href="../../motivation%20page/html/dashboard.html">
-        <img src="../../design-assets/logo_besar.png" alt="">
-        <span>MooRasa</span>
-      </a>
-      <h1>Profil Pengguna</h1>
+    <header class="topbar profile-header">
+      <div class="brand">
+        <a href="../../motivation%20page/html/dashboard.html" aria-label="Kembali ke Beranda"></a>
+        <img src="../../design-assets/logo_besar.png" class="logo" alt="logo">
+        <h6 class="logo-text">MooRasa</h6>
+      </div>
+
+      <h2 class="page-title">Profil Pengguna</h2>
     </header>
     <!-- Akhir Main Header -->
 
@@ -55,27 +57,35 @@
           </button>
           <input class="profile-avatar-input" id="profile-avatar-input" type="file" accept="image/*">
         </div>
-        
-        <label for="profile-name">Nama Pengguna</label>
-        <input id="profile-name" type="text" placeholder="Masukkan nama lengkap">
 
-        <label for="profile-email">Email</label>
-        <input id="profile-email" type="email" placeholder="Masukkan email">
+        <!-- Keterangan tampil setelah data utama profil terkunci. -->
+        <div class="profile-locked-notice" role="status">
+          <strong>Data profil terkunci</strong>
+          <span>Nama hingga jenis kelamin tidak dapat diubah. Anda hanya dapat memperbarui Bio.</span>
+        </div>
 
-        <label for="profile-phone">No. Hp</label>
-        <input id="profile-phone" type="tel" placeholder="Masukkan nomor hp">
+        <div class="profile-locked-fields">
+          <label for="profile-name">Nama Pengguna <span class="field-locked-badge">Tidak dapat diubah</span></label>
+          <input id="profile-name" type="text" placeholder="Masukkan nama lengkap">
 
-        <label for="profile-birthdate">Tanggal Lahir</label>
-        <input id="profile-birthdate" type="date">
-  
-        <label for="profile-gender">Jenis Kelamin</label>
-        <select name="jenkel" id="profile-gender">
-          <option value="" disabled-selected>Pilih jenis kelamin</option>
-          <option value="laki-laki">Laki-Laki</option>
-          <option value="Perempuan">Perempuan</option>
-        </select>
+          <label for="profile-email">Email <span class="field-locked-badge">Tidak dapat diubah</span></label>
+          <input id="profile-email" type="email" placeholder="Masukkan email">
 
-        <label for="profile-bio">Bio</label>
+          <label for="profile-phone">No. Hp <span class="field-locked-badge">Tidak dapat diubah</span></label>
+          <input id="profile-phone" type="tel" placeholder="Masukkan nomor hp">
+
+          <label for="profile-birthdate">Tanggal Lahir <span class="field-locked-badge">Tidak dapat diubah</span></label>
+          <input id="profile-birthdate" type="date">
+    
+          <label for="profile-gender">Jenis Kelamin <span class="field-locked-badge">Tidak dapat diubah</span></label>
+          <select name="jenkel" id="profile-gender">
+            <option value="" disabled-selected>Pilih jenis kelamin</option>
+            <option value="laki-laki">Laki-Laki</option>
+            <option value="Perempuan">Perempuan</option>
+          </select>
+        </div>
+
+        <label class="profile-bio-label" for="profile-bio">Bio <span class="field-editable-badge">Dapat diubah</span></label>
         <textarea name="bio" id="profile-bio"></textarea>
 
         <button id="profile-save" class="profile-save" type="button">Simpan Profil</button>
